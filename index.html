@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
   <meta name="description" content="Panel privado de finanzas personales">
   <title>Margen Personal · Finanzas</title>
-  <link rel="stylesheet" href="./styles.css?v=49">
+  <link rel="stylesheet" href="./styles.css?v=50">
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 </head>
@@ -91,6 +91,7 @@
             <article class="wealth-metric"><div class="wealth-metric-top"><span>Bancos y efectivo</span><span class="wm-icon bank-wm">▤</span></div><strong id="wealth-bank-total">—</strong><div id="wealth-bank-share" class="wealth-share">0% del patrimonio</div><div class="share-track"><span id="bank-share-bar"></span></div></article>
             <article class="wealth-metric"><div class="wealth-metric-top"><span>Acciones</span><span class="wm-icon stock-wm">↗</span></div><strong id="wealth-stock-total">—</strong><div id="wealth-stock-share" class="wealth-share">0% del patrimonio</div><div class="share-track"><span id="stock-share-bar"></span></div></article>
             <article class="wealth-metric"><div class="wealth-metric-top"><span>ETF y fondos</span><span class="wm-icon etf-wm">◫</span></div><strong id="wealth-etf-total">—</strong><div id="wealth-etf-share" class="wealth-share">0% del patrimonio</div><div class="share-track"><span id="etf-share-bar"></span></div></article>
+            <article class="wealth-metric"><div class="wealth-metric-top"><span>Depósitos</span><span class="wm-icon return-wm">▣</span></div><strong id="wealth-deposit-total">—</strong><div id="wealth-deposit-share" class="wealth-share">0% del patrimonio</div><div class="share-track"><span id="deposit-share-bar"></span></div></article>
             <article class="wealth-metric"><div class="wealth-metric-top"><span>Rentabilidad cartera</span><span class="wm-icon return-wm">％</span></div><strong id="wealth-return">—</strong><div id="wealth-return-detail" class="wealth-share">Ganancia/pérdida latente</div></article>
           </div>
           <div class="wealth-lower-grid">
@@ -176,6 +177,6 @@
     </form>
   </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script defer src="./app.js?v=50"></script><script type="module" src="./advanced.js?v=24"></script>
+  <script defer src="./app.js?v=51"></script><script type="module" src="./advanced.js?v=24"></script>
 </body>
 </html>
