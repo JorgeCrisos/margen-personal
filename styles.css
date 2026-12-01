@@ -341,3 +341,5 @@ body {
     max-height: min(92svh, 820px);
   }
 }
+
+.deposit-panel{margin-top:16px}.deposit-metrics{grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0}.deposit-panel table{min-width:880px}.deposit-panel .fineprint{margin-top:12px;line-height:1.55}.deposit-panel .row-action{margin-right:3px}
