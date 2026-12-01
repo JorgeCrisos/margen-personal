@@ -168,7 +168,7 @@ const assetTypes = {stock:"Acción",etf:"ETF",fund:"Fondo",crypto:"Criptoactivo"
 const tradeTypes = {buy:"Compra",sell:"Venta"};
 const pct = n => `${(Number(n)||0).toLocaleString("es-ES",{maximumFractionDigits:1,minimumFractionDigits:1})}%`;
 const eur = n => currency.format(Number(n)||0);
-function bankMovementDelta(bankId){const ordinary=rows.filter(r=>r.bank_account_id===bankId && r.transaction_date>=BANK_BALANCE_CUTOFF).reduce((sum,r)=>sum+(r.type==="income"?1:-1)*Number(r.amount||0),0);const investment=investmentCash.filter(m=>m.bank_account_id===bankId && m.movement_date>=BANK_BALANCE_CUTOFF).reduce((sum,m)=>sum+Number(m.amount_eur||0),0);const depositMoves=deposits.filter(d=>d.source_bank_account_id===bankId && d.start_date>=BANK_BALANCE_CUTOFF).reduce((sum,d)=>sum+(d.status==="active"?-Number(d.principal_eur):d.status==="matured"?Number(d.principal_eur)+Number(d.net_interest_eur||0):0),0);return ordinary+investment+depositMoves}
+function bankMovementDelta(bankId){const ordinary=rows.filter(r=>r.bank_account_id===bankId && r.transaction_date>=BANK_BALANCE_CUTOFF).reduce((sum,r)=>sum+(r.type==="income"?1:-1)*Number(r.amount||0),0);const investment=investmentCash.filter(m=>m.bank_account_id===bankId && m.movement_date>=BANK_BALANCE_CUTOFF).reduce((sum,m)=>sum+Number(m.amount_eur||0),0);const depositMoves=deposits.filter(d=>d.source_bank_account_id===bankId && d.start_date>=BANK_BALANCE_CUTOFF).reduce((sum,d)=>sum+(d.status==="active"?-Number(d.principal_eur):d.status==="matured"?Number(d.net_interest_eur||0):0),0);return ordinary+investment+depositMoves}
 function currentBankBalance(bank){return Number(bank.balance_eur||0)+bankMovementDelta(bank.id)}
 function totalBanks(){return banks.reduce((s,b)=>s+currentBankBalance(b),0)}
 function depositAccruedGross(d,asOf=new Date()){if(d.status!=="active")return 0;const start=new Date(d.start_date+"T12:00:00"),end=new Date(d.maturity_date+"T12:00:00"),now=new Date(localDate(asOf)+"T12:00:00");const days=Math.max(0,Math.min(Math.floor((Math.min(now,end)-start)/86400000),Math.floor((end-start)/86400000)));if(!days)return 0;const rate=Number(d.tin_percent??d.tae_percent);const interest=d.tin_percent!==null&&d.tin_percent!==undefined?Number(d.principal_eur)*rate*days/(100*365):Number(d.principal_eur)*(Math.pow(1+Number(d.tae_percent)/100,days/365)-1);return Number(interest.toFixed(2))}
@@ -615,7 +615,7 @@ bootstrap();
 // Registra la PWA para permitir instalación y actualización controlada del shell.
 if ("serviceWorker" in navigator && window.location.protocol === "https:") {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js?v=51", { scope: "./", updateViaCache: "none" }).then(registration => registration.update())
+    navigator.serviceWorker.register("./sw.js?v=52", { scope: "./", updateViaCache: "none" }).then(registration => registration.update())
       .catch(error => console.warn("No se pudo registrar el service worker:", error));
   }, { once: true });
 }
